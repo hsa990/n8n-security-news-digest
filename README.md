@@ -57,7 +57,7 @@ flowchart LR
 
 - **AI classifies, rules decide.** The LLM does the reading and tagging. The escalation decision (High + watchlist match) is plain code, so it is predictable and auditable.
 - **Structured output.** The prompt asks for a strict JSON array with fixed keys and allowed values, so every row in the register has the same shape.
-- **Framework mapping.** Each item is tagged with one of the five NCA ECC main domains (Governance, Defense, Resilience, Third-Party and Cloud, ICS), which ties the news to a control framework used in Saudi Arabia.
+- **Framework mapping.** Each item is tagged with one of the five main domains of NCA ECC-1:2018 (Governance, Defense, Resilience, Third-Party and Cloud, ICS), which ties the news to a control framework used in Saudi Arabia. The current version, ECC-2:2024, has four main domains, so the mapping needs an update (see Next steps).
 - **Traceability.** Every record keeps its source link and the run date, and the email reminds the reader to verify AI output before acting.
 - **No secrets in the repo.** Credentials live in n8n's encrypted credential store. The exported JSON has placeholders only.
 
@@ -81,12 +81,15 @@ flowchart LR
 
 ## Limitations
 
+- A news story does not know what an organization runs. Someone still has to check whether a risk applies before it counts as an assessment.
+- The domain list follows ECC-1:2018, not the current ECC-2:2024.
 - Risk levels come from an LLM reading short RSS snippets, not from CVSS scores or asset inventory, so treat them as triage, not a final assessment.
 - The watchlist is keyword matching and can miss or over-match.
 - One news source only. More feeds (vendor advisories, CISA KEV, NCA alerts) would improve coverage.
 
 ## Next steps
 
+- Move the domain mapping to the four main domains of ECC-2:2024
 - Add CISA KEV and vendor advisory feeds
 - Deduplicate stories already in the register
 - Weekly summary of open Escalate items
