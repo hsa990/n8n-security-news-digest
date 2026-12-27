@@ -4,6 +4,8 @@ An n8n workflow that turns daily cybersecurity news into **risk register entries
 
 It started as a simple AI news summarizer (v1, still included) and grew into a small GRC tool (v2).
 
+**[Live demo](https://threat-register.vercel.app/)** · Watch the 3D intro and replay the v2 workflow with a sample batch.
+
 ![v2 workflow run in n8n](screenshots/v2-workflow-run.jpg)
 
 ## What it produces
