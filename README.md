@@ -4,7 +4,11 @@ An n8n workflow that turns daily cybersecurity news into **risk register entries
 
 It started as a simple AI news summarizer (v1, still included) and grew into a small GRC tool (v2).
 
-**[Live demo](https://threat-register.vercel.app/)** · Watch the 3D intro and replay the v2 workflow with a sample batch.
+**[Live demo](https://threat-register.vercel.app/)** · Watch a 24-second film of one escalation decision, switch the watchlist rule on and off, and replay the v2 workflow with a sample batch. The demo uses synthetic stories and prewritten AI ratings.
+
+[![Two stories rated High in the live demo. The one that matches the watchlist is marked Escalate, the other Review](screenshots/site-decision.jpg)](https://threat-register.vercel.app/)
+
+The real workflow, after a run in n8n:
 
 ![v2 workflow run in n8n](screenshots/v2-workflow-run.jpg)
 
@@ -74,6 +78,16 @@ flowchart LR
 6. Edit the `WATCHLIST` array in **Score & Flag Risks** to match the technologies you care about.
 7. Click **Execute** to test, then **Publish** to run it on schedule.
 
+## What's in this repo
+
+| Path | What it is |
+|---|---|
+| [`workflow/grc-cyber-risk-brief-v2.json`](workflow/grc-cyber-risk-brief-v2.json) | The current workflow, ready to import into n8n |
+| [`workflow/daily-security-news-ai-digest.json`](workflow/daily-security-news-ai-digest.json) | v1, the simple digest |
+| [`risk-register-template.csv`](risk-register-template.csv) | Header row for the Google Sheet |
+| [`site/`](site/) | Source of the [live demo](https://threat-register.vercel.app/), built with Vite |
+| [`screenshots/`](screenshots/) | Images from real runs and the demo |
+
 ## v1: simple AI digest
 
 `workflow/daily-security-news-ai-digest.json` is the first version: RSS, LLM summary with a risk level, plain-text email. A run from 4 Nov 2026:
@@ -98,4 +112,6 @@ flowchart LR
 
 ## Tools
 
-n8n Cloud 2.46 · OpenAI gpt-4o-mini · Google Sheets · Gmail · JavaScript
+Workflow: n8n Cloud 2.46 · OpenAI gpt-4o-mini · Google Sheets · Gmail · JavaScript
+
+Demo site: Vite · JavaScript · Vercel. The film was generated with Higgsfield.

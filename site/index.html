@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#14171b">
+<link rel="icon" href="./mark.svg" type="image/svg+xml">
+<meta name="description" content="Two security stories get the same High rating. Only one escalates. Watch the decision, then test the n8n workflow rule behind it.">
+<meta property="og:title" content="Threat Register: both are High, only one escalates">
+<meta property="og:description" content="A short film and a working simulator of an n8n workflow that turns security news into a risk register.">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://threat-register.vercel.app/film/share.jpg">
+<title>Threat Register: both are High, only one escalates</title>
+</head>
+<body>
+<a class="skip-link" href="#batch">Skip to the simulator</a>
+<header class="top">
+  <a class="brand" href="#top"><svg viewBox="0 0 20 26" aria-hidden="true"><path d="M0 0h20v26H0z" fill="#efead9"/><path d="M5 4h10v3H5z" fill="#b9430f"/></svg>Threat Register</a>
+  <nav aria-label="Main"><a href="#batch">Simulator</a><a href="#workflow">Workflow</a><a href="https://github.com/hsa990/n8n-security-news-digest">GitHub</a></nav>
+</header>
+<main id="top">
+  <section class="stage" id="stage" data-state="poster" aria-label="Film and case comparison">
+    <picture class="poster">
+      <source media="(max-width: 1023px) and (min-height: 501px), (max-aspect-ratio: 5/4)" srcset="./film/poster-tall.webp" width="1100" height="1375">
+      <img src="./film/poster-wide-1440.webp" srcset="./film/poster-wide-1440.webp 1440w, ./film/poster-wide.webp 2400w" sizes="100vw" width="2400" height="1340" fetchpriority="high" alt="Two ivory paper slips on a machined graphite surface. The nearer one carries a burnt-orange ink mark.">
+    </picture>
+
+    <div class="intro" id="intro">
+      <h1><span>Both are High.</span> <span>Only one escalates.</span></h1>
+      <p>An n8n workflow has an AI analyst rate the morning’s security news, checks each story against a technology watchlist, and logs all of them in a risk register. Follow one decision, then test the rule yourself.</p>
+      <div class="actions">
+        <button class="btn solid" id="watch" type="button">Watch the film</button>
+        <button class="btn" id="compare-cases" type="button">Compare cases</button>
+      </div>
+      <p class="fineprint">24 seconds, silent. Both stories are fictional.</p>
+    </div>
+
+    <div class="screen" id="screen">
+      <div class="plane" id="plane">
+        <video id="film" muted playsinline preload="none" width="1920" height="1080" tabindex="-1" aria-hidden="true"></video>
+        <img id="still" class="still" alt="" width="1920" height="1080" hidden>
+        <img id="patch" class="patch" alt="" width="84" height="208" hidden>
+        <div class="slip slip-a" data-slip="0" aria-hidden="true"></div>
+        <div class="slip slip-b" data-slip="1" aria-hidden="true"></div>
+        <article class="case case-a" data-case="0" inert></article>
+        <article class="case case-b" data-case="1" inert></article>
+      </div>
+      <div class="bench bench-lead" inert>
+        <h2 id="bench-title" tabindex="-1">Same rating. Different status.</h2>
+        <p id="bench-why" aria-live="polite"></p>
+      </div>
+      <div class="bench bench-test" inert>
+        <h3>Test the rule</h3>
+        <label class="switch"><input type="checkbox" role="switch" id="on-list" checked><span>Fortinet is on the watchlist</span></label>
+        <p>Turn it off and the workflow’s rule runs again on both stories.</p>
+        <p class="fineprint">The stories are synthetic and their High ratings were written in advance. No AI runs on this page.</p>
+      </div>
+    </div>
+
+    <div class="deck" id="deck">
+      <p id="caption" class="caption" role="status"></p>
+      <div class="deck-controls film-only" inert>
+        <button class="btn small" id="toggle" type="button">Pause</button>
+        <input id="seek" type="range" min="0" max="24" step="0.1" value="0" aria-label="Film position">
+        <button class="btn small" id="skip" type="button">Skip to the cases</button>
+      </div>
+      <div class="deck-controls frames-only" inert>
+        <button class="btn small" id="prev" type="button">Previous frame</button>
+        <button class="btn small solid" id="next" type="button">Next frame</button>
+        <button class="btn small" id="skip-frames" type="button">Skip to the cases</button>
+      </div>
+      <div class="deck-controls compare-only" inert>
+        <button class="btn small" id="again" type="button">Replay the film</button>
+        <a class="btn small solid" href="#batch">Run the full batch</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="batch" id="batch" aria-labelledby="batch-title">
+    <div class="wrap">
+      <div class="batch-head">
+        <h2 id="batch-title">Run the whole morning batch</h2>
+        <p>Five synthetic stories pass through the same steps as the real workflow. Each story’s summary, rating, category, affected technology, ECC domain and recommended action were <strong>written in advance to stand in for the AI analyst</strong>. The watchlist check, the status and the email order are worked out here, in your browser, with the workflow’s own rule.</p>
+        <p class="list-note" id="list-note" role="status" hidden>You took Fortinet off the watchlist in the comparison, so this batch runs without it.</p>
+        <div class="run"><button class="btn ink" id="run" type="button">Run the batch</button><p id="run-status" role="status">Batch finished: 5 rows and 1 email.</p></div>
+      </div>
+      <ol class="track" id="track" aria-label="Workflow steps"></ol>
+      <div class="desk">
+        <div class="queue">
+          <h3 id="queue-title">Stories in the batch</h3>
+          <div id="stories" role="group" aria-labelledby="queue-title"></div>
+        </div>
+        <article class="sheet" aria-labelledby="record-title">
+          <div id="record"></div>
+          <div class="views" role="group" aria-label="Choose an output">
+            <button type="button" data-output="row" aria-pressed="true">Register row</button>
+            <button type="button" data-output="brief" aria-pressed="false">Email brief</button>
+          </div>
+          <div id="output"></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="workflow" id="workflow" aria-labelledby="workflow-title">
+    <div class="wrap">
+      <div class="rule">
+        <div>
+          <h2 id="workflow-title">The rule is one line of code</h2>
+          <p>In the real workflow, GPT-4o mini rates each story. It never sets the status. A code step looks for watchlist names in the headline, affected technology and summary, then applies this line. The same input always gives the same status.</p>
+          <p>Every story goes into the register whatever its status. The email puts the highest risk first.</p>
+        </div>
+        <pre tabindex="0" aria-label="Status rule from the Score and Flag Risks step"><code>const status =
+  (r.risk === 'High' &amp;&amp; match)
+    ? 'Escalate'
+    : (r.risk === 'High'
+        ? 'Review'
+        : 'Monitor');</code></pre>
+      </div>
+      <div class="evidence">
+        <a href="https://github.com/hsa990/n8n-security-news-digest/blob/d80b2a35be5e34f421ff6270baff8fd5cf76615a/screenshots/v2-risk-register.jpg"><img alt="The Google Sheets risk register filled in by a real run" src="./register.jpg" loading="lazy" width="1215" height="165"><span>See the register from a real run</span></a>
+        <a href="https://github.com/hsa990/n8n-security-news-digest/blob/d80b2a35be5e34f421ff6270baff8fd5cf76615a/workflow/grc-cyber-risk-brief-v2.json"><img alt="The n8n canvas after a run, showing each node and its connections" src="./workflow.jpg" loading="lazy" width="1568" height="765"><span>Read the n8n export</span></a>
+        <p class="scope">Domains follow NCA ECC-1:2018, not the current ECC-2:2024. An AI risk rating is a starting point: check the source and your own exposure before acting on it.</p>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><p>Threat Register is a demonstration built on synthetic data. The film was generated with Higgsfield and edited for this page. Every label on it is live text.</p><a href="https://github.com/hsa990/n8n-security-news-digest">Source on GitHub</a></div></footer>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>
